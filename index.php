@@ -98,6 +98,15 @@ switch ($page) {
         handleMembresiaAction($pdo, $action);
         break;
 
+
+    case 'pagos':
+        require_once BASE_PATH . '/controller/AuthController.php';
+        requireLogin();
+        require_once BASE_PATH . '/controller/PagoController.php';
+        $action = $_GET['action'] ?? 'index';
+        handlePagoAction($pdo, $action);
+        break;
+
     default:
         http_response_code(404);
         echo '<h1 style="font-family:sans-serif;color:#fff;background:#0b0b13;padding:40px;margin:0;">404 — Página no encontrada</h1>';
