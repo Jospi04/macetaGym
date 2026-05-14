@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clientes — MacetasGym Admin</title>
+  <link rel="icon" href="assets/img/icon.jpg">
+
   <link rel="stylesheet" href="assets/css/admin.css">
   <style>
     .search-bar { display:flex; gap:10px; align-items:center; }

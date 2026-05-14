@@ -7,6 +7,8 @@
   <meta name="description" content="Solicita tu inscripción en Macetas. Elige tu plan y fecha de inicio.">
   <title>Solicitar Inscripción — Macetas</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/icon.jpg">
+
 </head>
 
 <body>

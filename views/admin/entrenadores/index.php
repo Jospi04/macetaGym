@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrenadores — MacetasGym Admin</title>
   <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="icon" href="assets/img/icon.jpg">
+
   <style>
     .search-bar { display:flex; gap:10px; align-items:center; }
     .search-bar input {

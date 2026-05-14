@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $entrenador ? 'Editar' : 'Nuevo' ?> Entrenador — MacetasGym Admin</title>
   <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="icon" href="assets/img/icon.jpg">
+
   <style>
     .form-admin { max-width: 700px; }
     .form-admin .form-group { margin-bottom: 18px; }

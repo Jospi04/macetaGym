@@ -6,6 +6,7 @@
   <meta name="description" content="Macetas — Centro de entrenamiento especializado. Planes mensuales, trimestrales y anuales. Entrenadores certificados.">
   <title>Macetas — Centro de Entrenamiento</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/icon.jpg">
 </head>
 <body>
 
