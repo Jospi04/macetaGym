@@ -107,6 +107,15 @@ switch ($page) {
         handlePagoAction($pdo, $action);
         break;
 
+
+    case 'asistencias':
+        require_once BASE_PATH . '/controller/AuthController.php';
+        requireLogin();
+        require_once BASE_PATH . '/controller/AsistenciaController.php';
+        $action = $_GET['action'] ?? 'index';
+        handleAsistenciaAction($pdo, $action);
+        break;
+
     default:
         http_response_code(404);
         echo '<h1 style="font-family:sans-serif;color:#fff;background:#0b0b13;padding:40px;margin:0;">404 — Página no encontrada</h1>';

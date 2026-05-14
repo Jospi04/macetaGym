@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= $asistencia ? 'Editar' : 'Registrar' ?> Asistencia — MacetasGym Admin</title>
+  <link rel="icon" href="assets/img/icon.jpg">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <style>
+    .form-admin { max-width: 600px; }
+    .form-admin .form-group { margin-bottom: 18px; }
+    .form-admin label {
+      display:block; font-size:12px; font-weight:600; text-transform:uppercase;
+      letter-spacing:0.6px; color:var(--text-dim); margin-bottom:7px;
+    }
+    .form-admin input,
+    .form-admin select {
+      width:100%; background:var(--bg); border:1px solid var(--border);
+      border-radius:var(--radius); padding:10px 14px; font-family:inherit;
+      font-size:13px; color:var(--text); outline:none;
+      transition:border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-admin input:focus,
+    .form-admin select:focus {
+      border-color:var(--border-h); box-shadow:0 0 0 3px rgba(232,52,42,0.08);
+    }
+    .form-admin select {
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a5550' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
+    }
+    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-actions { display:flex; gap:12px; margin-top:28px; padding-top:24px; border-top:1px solid var(--border); }
+    .hint { font-size:11px; color:var(--text-dim); margin-top:4px; }
+    .now-btn {
+      font-size:11px; font-weight:600; color:var(--accent); background:var(--accent-dim);
+      border:none; border-radius:6px; padding:3px 8px; cursor:pointer; margin-top:4px;
+      display:inline-block; transition:opacity 0.2s;
+    }
+    .now-btn:hover { opacity:0.75; }
+  </style>
+</head>
+<body>
+
+<?php require_once BASE_PATH . '/views/admin/partials/sidebar.php'; ?>
+
+<div class="main">
+  <div class="topbar">
+    <div>
+      <p class="topbar-title"><?= $asistencia ? 'Editar asistencia' : 'Registrar ingreso' ?></p>
+      <p class="topbar-sub"><?= $asistencia ? htmlspecialchars($asistencia['cliente_nombre']) : 'Nuevo registro de asistencia' ?></p>
+    </div>
+    <div class="topbar-right">
+      <a href="index.php?page=asistencias" class="btn-admin btn-ghost">&larr; Volver</a>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="panel">
+      <div class="panel-header">
+        <p class="panel-title"><?= $asistencia ? 'Datos de la asistencia' : 'Registrar asistencia' ?></p>
+      </div>
+      <div style="padding:28px;">
+        <?php
+          $action = $asistencia ? 'update' : 'store';
+          $v      = $asistencia ?? $_POST;
+        ?>
+        <form method="POST" action="index.php?page=asistencias&action=<?= $action ?>" class="form-admin">
+          <?php if ($asistencia): ?>
+            <input type="hidden" name="id" value="<?= (int)$asistencia['id'] ?>">
+          <?php endif; ?>
+
+          <div class="form-group">
+            <label for="cliente_id">Cliente *</label>
+            <select id="cliente_id" name="cliente_id" required>
+              <option value="">Seleccionar cliente</option>
+              <?php foreach ($clientes as $c): ?>
+                <option value="<?= $c['id'] ?>"
+                  <?= isset($v['cliente_id']) && $v['cliente_id'] == $c['id'] ? 'selected' : '' ?>>
+                  <?= htmlspecialchars($c['nombre'] . ' ' . $c['apellido']) ?>
+                  <?php if ($c['dni']): ?>(<?= htmlspecialchars($c['dni']) ?>)<?php endif; ?>
+                </option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" name="fecha"
+                   value="<?= htmlspecialchars($v['fecha'] ?? date('Y-m-d')) ?>" required>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="hora_entrada">Hora de entrada</label>
+              <input type="time" id="hora_entrada" name="hora_entrada"
+                     value="<?= htmlspecialchars($v['hora_entrada'] ?? date('H:i')) ?>">
+              <button type="button" class="now-btn" onclick="setNow('hora_entrada')">Ahora</button>
+            </div>
+            <div class="form-group">
+              <label for="hora_salida">Hora de salida</label>
+              <input type="time" id="hora_salida" name="hora_salida"
+                     value="<?= htmlspecialchars($v['hora_salida'] ?? '') ?>">
+              <button type="button" class="now-btn" onclick="setNow('hora_salida')">Ahora</button>
+              <p class="hint">Dejar vacio si el cliente no ha salido.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-admin btn-red">
+              <?= $asistencia ? 'Guardar cambios' : 'Registrar asistencia' ?>
+            </button>
+            <a href="index.php?page=asistencias" class="btn-admin btn-ghost">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setNow(fieldId) {
+    const now = new Date();
+    const h   = String(now.getHours()).padStart(2, '0');
+    const m   = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById(fieldId).value = h + ':' + m;
+  }
+</script>
+
+</body>
+</html>
