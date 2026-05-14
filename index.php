@@ -59,9 +59,17 @@ switch ($page) {
     case 'dashboard':
         require_once BASE_PATH . '/controller/AuthController.php';
         requireLogin();
-        $stats                  = getDashboardStats($pdo);
+        $stats                   = getDashboardStats($pdo);
         $inscripciones_recientes = getInscripcionesPendientes($pdo);
         require_once BASE_PATH . '/views/admin/dashboard.php';
+        break;
+
+    case 'clientes':
+        require_once BASE_PATH . '/controller/AuthController.php';
+        requireLogin();
+        require_once BASE_PATH . '/controller/ClienteController.php';
+        $action = $_GET['action'] ?? 'index';
+        handleClienteAction($pdo, $action);
         break;
 
     default:
