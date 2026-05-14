@@ -25,8 +25,10 @@ CREATE TABLE entrenadores (
     id           INT AUTO_INCREMENT PRIMARY KEY,
     nombre       VARCHAR(100)              NOT NULL,
     especialidad VARCHAR(150),
+    descripcion  TEXT                      NULL,
     telefono     VARCHAR(20),
     email        VARCHAR(150)              UNIQUE,
+    foto         VARCHAR(100)              NULL,
     estado       ENUM('activo','inactivo') DEFAULT 'activo',
     created_at   TIMESTAMP                 DEFAULT CURRENT_TIMESTAMP
 );
@@ -136,12 +138,18 @@ INSERT INTO usuarios (nombre, email, password, rol) VALUES
 ('Admin Gym', 'admin@gym.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
 -- password por defecto: password
 
-INSERT INTO entrenadores (nombre, especialidad, telefono, email) VALUES
-('Carlos Ríos',   'Musculación y fuerza', '999111222', 'carlos@gym.com'),
-('María Torres',  'Cardio y pilates',     '999333444', 'maria@gym.com');
+INSERT INTO entrenadores (nombre, especialidad, telefono, email, foto) VALUES
+('Ana Garcia',     'Yoga y flexibilidad',     '999001001', 'ana@macetasgym.com',     'entrenador1.jpg'),
+('Maria Torres',   'Cardio y pilates',        '999333444', 'maria@macetasgym.com',   'entrenador2.jpg'),
+('Carlos Rios',    'Musculacion y fuerza',    '999111222', 'carlos@macetasgym.com',  'entrenador3.jpg'),
+('Diego Morales',  'CrossFit y resistencia',  '999002002', 'diego@macetasgym.com',   'entrenador4.jpg'),
+('Luis Ramirez',   'Powerlifting',            '999003003', 'luis@macetasgym.com',    'entrenador5.jpg'),
+('Sofia Mendoza',  'Zumba y baile fitness',   '999004004', 'sofia@macetasgym.com',   'entrenador6.jpg'),
+('Jorge Castillo', 'Boxeo y artes marciales', '999005005', 'jorge@macetasgym.com',   'entrenador7.jpg'),
+('Roberto Sanchez','Nutricion y funcional',   '999006006', 'roberto@macetasgym.com', 'entrenador8.jpg');
 
 INSERT INTO planes (nombre, descripcion, precio, duracion_dias, beneficios, clases_grupales, entrenador_id) VALUES
-('Plan Mensual',          'Acceso al gimnasio por 30 días',   89.90,  30,  'Acceso completo, vestuarios, wifi',         0, NULL),
-('Plan Trimestral',       'Acceso al gimnasio por 90 días',  229.90,  90,  'Todo del mensual + 2 clases grupales',      1, NULL),
-('Plan Anual',            'Acceso al gimnasio por 365 días', 799.90, 365,  'Todo + entrenador personalizado incluido',  1,    1),
-('Entrenamiento Personal','Plan con entrenador dedicado',    349.90,  30,  'Rutina personalizada + seguimiento diario', 0,    2);
+('Plan Mensual',          'Acceso al gimnasio por 30 dias',   89.90,  30,  'Acceso completo,Vestuarios,WiFi',           0, NULL),
+('Plan Trimestral',       'Acceso al gimnasio por 90 dias',  229.90,  90,  'Todo del mensual,2 clases grupales',        1, NULL),
+('Plan Anual',            'Acceso al gimnasio por 365 dias', 799.90, 365,  'Todo + entrenador personalizado incluido',  1,    1),
+('Entrenamiento Personal','Plan con entrenador dedicado',    349.90,  30,  'Rutina personalizada,Seguimiento diario',   0,    2);
