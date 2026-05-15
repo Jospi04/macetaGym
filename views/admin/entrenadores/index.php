@@ -88,7 +88,7 @@
                       <a href="index.php?page=entrenadores&action=edit&id=<?= $e['id'] ?>" class="btn-edit">Editar</a>
                       <a href="index.php?page=entrenadores&action=delete&id=<?= $e['id'] ?>"
                          class="btn-del"
-                         onclick="return confirm('Eliminar a <?= htmlspecialchars(addslashes($e['nombre'])) ?>?')">
+                         onclick="confirmAction(event, this.href, 'Eliminar a <?= htmlspecialchars(addslashes($e['nombre'])) ?>?')">
                         Eliminar
                       </a>
                     </div>

@@ -57,3 +57,33 @@ $currentPage = $_GET['page'] ?? 'dashboard';
     </div>
   </div>
 </aside>
+
+<!-- Modal global de confirmación -->
+<div class="confirm-overlay" id="globalConfirmOverlay">
+  <div class="confirm-box">
+    <p class="confirm-title">Confirmar accion</p>
+    <p class="confirm-msg" id="globalConfirmMsg"></p>
+    <div class="confirm-actions">
+      <button class="confirm-cancel" onclick="closeGlobalConfirm()">Cancelar</button>
+      <a class="confirm-ok" id="globalConfirmBtn">Confirmar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function confirmAction(e, url, msg) {
+    e.preventDefault();
+    document.getElementById('globalConfirmMsg').textContent = msg;
+    document.getElementById('globalConfirmBtn').href = url;
+    document.getElementById('globalConfirmOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGlobalConfirm() {
+    document.getElementById('globalConfirmOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('globalConfirmOverlay').addEventListener('click', ev => {
+    if (ev.target === document.getElementById('globalConfirmOverlay')) closeGlobalConfirm();
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeGlobalConfirm(); });
+</script>

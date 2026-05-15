@@ -80,7 +80,7 @@
                       <a href="index.php?page=planes&action=edit&id=<?= $p['id'] ?>" class="btn-edit">Editar</a>
                       <a href="index.php?page=planes&action=delete&id=<?= $p['id'] ?>"
                          class="btn-del"
-                         onclick="return confirm('Eliminar plan <?= htmlspecialchars(addslashes($p['nombre'])) ?>?')">
+                         onclick="confirmAction(event, this.href, 'Eliminar plan <?= htmlspecialchars(addslashes($p['nombre'])) ?>?')">
                         Eliminar
                       </a>
                     </div>

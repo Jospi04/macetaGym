@@ -105,7 +105,7 @@
                       <a href="index.php?page=pagos&action=edit&id=<?= $pg['id'] ?>" class="btn-edit">Editar</a>
                       <a href="index.php?page=pagos&action=delete&id=<?= $pg['id'] ?>"
                          class="btn-del"
-                         onclick="return confirm('Eliminar este pago?')">
+                         onclick="confirmAction(event, this.href, 'Eliminar este pago?')">
                         Eliminar
                       </a>
                     </div>

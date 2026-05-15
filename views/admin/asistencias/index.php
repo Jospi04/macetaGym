@@ -107,7 +107,7 @@
                       <a href="index.php?page=asistencias&action=edit&id=<?= $a['id'] ?>" class="btn-edit">Editar</a>
                       <a href="index.php?page=asistencias&action=delete&id=<?= $a['id'] ?>"
                          class="btn-del"
-                         onclick="return confirm('Eliminar esta asistencia?')">
+                         onclick="confirmAction(event, this.href, 'Eliminar esta asistencia?')">
                         Eliminar
                       </a>
                     </div>

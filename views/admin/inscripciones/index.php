@@ -132,9 +132,8 @@
                           Convertir a cliente
                         </a>
                       <?php endif; ?>
-                      <a href="#" class="btn-del"
-                         onclick="confirmDelete('index.php?page=inscripciones&action=delete&id=<?= $ins['id'] ?>',
-                                  '<?= htmlspecialchars(addslashes($ins['nombre'])) ?>')">
+                      <a href="index.php?page=inscripciones&action=delete&id=<?= $ins['id'] ?>" class="btn-del"
+                         onclick="confirmAction(event, this.href, 'Estas a punto de eliminar la solicitud de <?= htmlspecialchars(addslashes($ins['nombre'])) ?>. Esta accion no se puede deshacer.')">
                         Eliminar
                       </a>
                     </div>
@@ -149,34 +148,5 @@
   </div>
 </div>
 
-<!-- Modal confirmación -->
-<div class="confirm-overlay" id="confirmOverlay">
-  <div class="confirm-box">
-    <p class="confirm-title">Confirmar eliminacion</p>
-    <p class="confirm-msg" id="confirmMsg"></p>
-    <div class="confirm-actions">
-      <button class="confirm-cancel" onclick="closeConfirm()">Cancelar</button>
-      <a class="confirm-ok" id="confirmBtn">Eliminar</a>
-    </div>
-  </div>
-</div>
-
-<script>
-  function confirmDelete(url, nombre) {
-    document.getElementById('confirmMsg').textContent =
-      'Estas a punto de eliminar la solicitud de "' + nombre + '". Esta accion no se puede deshacer.';
-    document.getElementById('confirmBtn').href = url;
-    document.getElementById('confirmOverlay').classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeConfirm() {
-    document.getElementById('confirmOverlay').classList.remove('active');
-    document.body.style.overflow = '';
-  }
-  document.getElementById('confirmOverlay').addEventListener('click', e => {
-    if (e.target === document.getElementById('confirmOverlay')) closeConfirm();
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeConfirm(); });
-</script>
 </body>
 </html>

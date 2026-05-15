@@ -97,7 +97,7 @@
                       <a href="index.php?page=membresias&action=edit&id=<?= $m['id'] ?>" class="btn-edit">Editar</a>
                       <a href="index.php?page=membresias&action=delete&id=<?= $m['id'] ?>"
                          class="btn-del"
-                         onclick="return confirm('Eliminar esta membresia?')">
+                         onclick="confirmAction(event, this.href, 'Eliminar esta membresia?')">
                         Eliminar
                       </a>
                     </div>
