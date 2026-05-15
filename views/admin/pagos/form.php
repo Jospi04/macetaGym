@@ -6,40 +6,6 @@
   <title><?= $pago ? 'Editar' : 'Nuevo' ?> Pago — MacetasGym Admin</title>
   <link rel="icon" href="assets/img/icon.jpg">
   <link rel="stylesheet" href="assets/css/admin.css">
-  <style>
-    .form-admin { max-width: 700px; }
-    .form-admin .form-group { margin-bottom: 18px; }
-    .form-admin label {
-      display:block; font-size:12px; font-weight:600; text-transform:uppercase;
-      letter-spacing:0.6px; color:var(--text-dim); margin-bottom:7px;
-    }
-    .form-admin input,
-    .form-admin select {
-      width:100%; background:var(--bg); border:1px solid var(--border);
-      border-radius:var(--radius); padding:10px 14px; font-family:inherit;
-      font-size:13px; color:var(--text); outline:none;
-      transition:border-color var(--transition), box-shadow var(--transition);
-    }
-    .form-admin input:focus,
-    .form-admin select:focus {
-      border-color:var(--border-h); box-shadow:0 0 0 3px rgba(232,52,42,0.08);
-    }
-    .form-admin select {
-      appearance:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a5550' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
-    }
-    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .form-actions { display:flex; gap:12px; margin-top:28px; padding-top:24px; border-top:1px solid var(--border); }
-    .hint { font-size:11px; color:var(--text-dim); margin-top:4px; }
-    .membresia-info {
-      background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-      padding:12px 14px; margin-top:8px; font-size:12px; color:var(--text-muted);
-      display:none;
-    }
-    .membresia-info.visible { display:block; }
-    .membresia-info strong { color:var(--text); }
-  </style>
 </head>
 <body>
 
@@ -65,6 +31,8 @@
         <?php
           $action = $pago ? 'update' : 'store';
           $v      = $pago ?? $_POST;
+          // Pre-seleccionar membresía si viene de la conversión
+          $preMembresia = (int)($_GET['membresia_id'] ?? 0);
 
           // Preparar datos de membresías para JS
           $membresiaData = [];
@@ -91,7 +59,7 @@
               <?php foreach ($membresias as $mb): ?>
                 <option value="<?= $mb['id'] ?>"
                   data-precio="<?= $mb['plan_precio'] ?>"
-                  <?= isset($v['membresia_id']) && $v['membresia_id'] == $mb['id'] ? 'selected' : '' ?>>
+                  <?= (isset($v['membresia_id']) && $v['membresia_id'] == $mb['id']) || ($preMembresia === (int)$mb['id']) ? 'selected' : '' ?>>
                   <?= htmlspecialchars($mb['cliente_nombre']) ?> —
                   <?= htmlspecialchars($mb['plan_nombre']) ?>
                   (vence: <?= $mb['fecha_fin'] ?>)
@@ -170,7 +138,7 @@
     monto.value = parseFloat(d.precio).toFixed(2);
   }
 
-  // Al cargar en modo edición
+  // Al cargar: si hay valor pre-seleccionado, ejecutar change
   const sel = document.getElementById('membresia_id');
   if (sel.value) onMembresiaChange(sel);
 </script>

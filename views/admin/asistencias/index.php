@@ -6,59 +6,6 @@
   <title>Asistencias — MacetasGym Admin</title>
   <link rel="icon" href="assets/img/icon.jpg">
   <link rel="stylesheet" href="assets/css/admin.css">
-  <style>
-    .filters-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-    .filters-bar input[type="date"],
-    .filters-bar input[type="text"] {
-      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
-      padding:8px 12px; font-family:inherit; font-size:13px; color:var(--text);
-      outline:none; transition:border-color var(--transition);
-    }
-    .filters-bar input[type="date"]:focus,
-    .filters-bar input[type="text"]:focus { border-color:var(--border-h); }
-    .filters-bar input[type="text"] { width:200px; }
-    .filters-bar button {
-      background:var(--accent); color:#fff; border:none; padding:8px 16px;
-      border-radius:var(--radius); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    }
-    /* Mini stats */
-    .mini-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
-    .mini-stat { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px 18px; }
-    .mini-stat-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-dim); margin-bottom:8px; }
-    .mini-stat-val { font-size:22px; font-weight:800; letter-spacing:-0.8px; color:var(--text); }
-    .mini-stat-val.green  { color:#34d399; }
-    .mini-stat-val.accent { color:var(--accent); }
-    /* Tabla */
-    .td-actions { display:flex; gap:8px; }
-    .btn-edit {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(255,255,255,0.05);
-      border:1px solid var(--border); color:var(--text-muted); cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-edit:hover { border-color:var(--border-h); color:var(--text); }
-    .btn-del {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(232,52,42,0.08);
-      border:1px solid rgba(232,52,42,0.2); color:#e8342a; cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-del:hover { background:rgba(232,52,42,0.15); }
-    .flash { padding:12px 16px; border-radius:var(--radius); font-size:13px; font-weight:500; margin-bottom:20px; border:1px solid; }
-    .flash-success { background:rgba(52,211,153,0.08); border-color:rgba(52,211,153,0.2); color:#34d399; }
-    .flash-error   { background:rgba(232,52,42,0.08);  border-color:rgba(232,52,42,0.2);  color:#e8342a; }
-    .hora-cell { font-size:13px; font-weight:600; color:var(--text); }
-    .en-gym-tag {
-      font-size:10px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
-      padding:2px 8px; border-radius:100px; background:rgba(52,211,153,0.10);
-      border:1px solid rgba(52,211,153,0.2); color:#34d399;
-    }
-    .btn-salida {
-      font-size:11px; padding:4px 10px; border-radius:6px; background:rgba(245,158,11,0.08);
-      border:1px solid rgba(245,158,11,0.2); color:#f59e0b; cursor:pointer;
-      text-decoration:none; font-weight:600; white-space:nowrap;
-    }
-    .client-cell p   { font-size:13px; font-weight:600; color:var(--text); }
-    .client-cell span { font-size:11px; color:var(--text-muted); }
-  </style>
 </head>
 <body>
 

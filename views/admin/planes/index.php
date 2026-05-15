@@ -6,42 +6,6 @@
   <title>Planes — MacetasGym Admin</title>
   <link rel="icon" href="assets/img/icon.jpg">
   <link rel="stylesheet" href="assets/css/admin.css">
-  <style>
-    .search-bar { display:flex; gap:10px; align-items:center; }
-    .search-bar input {
-      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
-      padding:8px 14px; font-family:inherit; font-size:13px; color:var(--text);
-      outline:none; width:220px; transition:border-color var(--transition);
-    }
-    .search-bar input:focus { border-color:var(--border-h); }
-    .search-bar button {
-      background:var(--accent); color:#fff; border:none; padding:8px 16px;
-      border-radius:var(--radius); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    }
-    .price-cell { font-size:16px; font-weight:700; color:var(--text); }
-    .price-cell span { font-size:12px; color:var(--text-muted); font-weight:400; }
-    .td-actions { display:flex; gap:8px; }
-    .btn-edit {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(255,255,255,0.05);
-      border:1px solid var(--border); color:var(--text-muted); cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-edit:hover { border-color:var(--border-h); color:var(--text); }
-    .btn-del {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(232,52,42,0.08);
-      border:1px solid rgba(232,52,42,0.2); color:#e8342a; cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-del:hover { background:rgba(232,52,42,0.15); }
-    .flash { padding:12px 16px; border-radius:var(--radius); font-size:13px; font-weight:500; margin-bottom:20px; border:1px solid; }
-    .flash-success { background:rgba(52,211,153,0.08); border-color:rgba(52,211,153,0.2); color:#34d399; }
-    .flash-error   { background:rgba(232,52,42,0.08);  border-color:rgba(232,52,42,0.2);  color:#e8342a; }
-    .tag-grupales {
-      font-size:10px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
-      padding:2px 7px; border-radius:100px; background:rgba(79,110,247,0.1);
-      border:1px solid rgba(79,110,247,0.2); color:#7b9ef7;
-    }
-  </style>
 </head>
 <body>
 

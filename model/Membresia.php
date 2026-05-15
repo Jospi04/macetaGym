@@ -53,37 +53,40 @@ function getMembresiaById(PDO $pdo, int $id): ?array
 
 function createMembresia(PDO $pdo, array $d): bool
 {
-    // Calcular fecha_fin desde la duración del plan
-    $planStmt = $pdo->prepare("SELECT duracion_dias FROM planes WHERE id = :id");
+    // Obtener precio y duracion del plan
+    $planStmt = $pdo->prepare("SELECT duracion_dias, precio FROM planes WHERE id = :id");
     $planStmt->execute([':id' => (int)$d['plan_id']]);
     $plan = $planStmt->fetch();
+    $monto    = (float)($d['monto'] ?? $plan['precio'] ?? 0);
     $fechaFin = date('Y-m-d', strtotime($d['fecha_inicio'] . ' + ' . ($plan['duracion_dias'] ?? 30) . ' days'));
 
     $stmt = $pdo->prepare("
-        INSERT INTO membresias (cliente_id, plan_id, fecha_inicio, fecha_fin, estado)
-        VALUES (:cliente_id, :plan_id, :fecha_inicio, :fecha_fin, :estado)
+        INSERT INTO membresias (cliente_id, plan_id, fecha_inicio, fecha_fin, monto, estado)
+        VALUES (:cliente_id, :plan_id, :fecha_inicio, :fecha_fin, :monto, :estado)
     ");
     return $stmt->execute([
         ':cliente_id'   => (int)$d['cliente_id'],
         ':plan_id'      => (int)$d['plan_id'],
         ':fecha_inicio' => $d['fecha_inicio'],
         ':fecha_fin'    => $fechaFin,
+        ':monto'        => $monto,
         ':estado'       => $d['estado'] ?? 'activa',
     ]);
 }
 
 function updateMembresia(PDO $pdo, int $id, array $d): bool
 {
-    // Recalcula fecha_fin si cambió el plan o la fecha de inicio
-    $planStmt = $pdo->prepare("SELECT duracion_dias FROM planes WHERE id = :id");
+    $planStmt = $pdo->prepare("SELECT duracion_dias, precio FROM planes WHERE id = :id");
     $planStmt->execute([':id' => (int)$d['plan_id']]);
     $plan = $planStmt->fetch();
+    $monto    = (float)($d['monto'] ?? $plan['precio'] ?? 0);
     $fechaFin = date('Y-m-d', strtotime($d['fecha_inicio'] . ' + ' . ($plan['duracion_dias'] ?? 30) . ' days'));
 
     $stmt = $pdo->prepare("
         UPDATE membresias
         SET cliente_id=:cliente_id, plan_id=:plan_id,
-            fecha_inicio=:fecha_inicio, fecha_fin=:fecha_fin, estado=:estado
+            fecha_inicio=:fecha_inicio, fecha_fin=:fecha_fin,
+            monto=:monto, estado=:estado
         WHERE id=:id
     ");
     return $stmt->execute([
@@ -91,6 +94,7 @@ function updateMembresia(PDO $pdo, int $id, array $d): bool
         ':plan_id'      => (int)$d['plan_id'],
         ':fecha_inicio' => $d['fecha_inicio'],
         ':fecha_fin'    => $fechaFin,
+        ':monto'        => $monto,
         ':estado'       => $d['estado'] ?? 'activa',
         ':id'           => $id,
     ]);

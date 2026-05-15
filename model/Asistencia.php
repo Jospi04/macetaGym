@@ -1,11 +1,5 @@
 <?php
-// =============================================
-//  MODELO: Asistencia
-// =============================================
 
-/**
- * Lista asistencias filtradas por fecha y/o búsqueda de cliente.
- */
 function getAllAsistencias(PDO $pdo, string $fecha = '', string $search = ''): array
 {
     $sql = "
@@ -88,10 +82,17 @@ function deleteAsistencia(PDO $pdo, int $id): void
 function getStatsHoy(PDO $pdo): array
 {
     $hoy = date('Y-m-d');
-    return [
-        'total_hoy'  => (int)$pdo->prepare("SELECT COUNT(*) FROM asistencias WHERE fecha = ?")
-                            ->execute([$hoy]) ? $pdo->query("SELECT COUNT(*) FROM asistencias WHERE fecha = '$hoy'")->fetchColumn() : 0,
-        'en_gym'     => (int)$pdo->query("SELECT COUNT(*) FROM asistencias WHERE fecha = '$hoy' AND hora_salida IS NULL")->fetchColumn(),
-        'total_mes'  => (int)$pdo->query("SELECT COUNT(*) FROM asistencias WHERE MONTH(fecha)=MONTH(NOW()) AND YEAR(fecha)=YEAR(NOW())")->fetchColumn(),
-    ];
+
+    $s1 = $pdo->prepare("SELECT COUNT(*) FROM asistencias WHERE fecha = ?");
+    $s1->execute([$hoy]);
+    $total = (int)$s1->fetchColumn();
+
+    $s2 = $pdo->prepare("SELECT COUNT(*) FROM asistencias WHERE fecha = ? AND hora_salida IS NULL");
+    $s2->execute([$hoy]);
+    $enGym = (int)$s2->fetchColumn();
+
+    $s3 = $pdo->query("SELECT COUNT(*) FROM asistencias WHERE MONTH(fecha)=MONTH(NOW()) AND YEAR(fecha)=YEAR(NOW())");
+    $mes = (int)$s3->fetchColumn();
+
+    return ['total_hoy' => $total, 'en_gym' => $enGym, 'total_mes' => $mes];
 }

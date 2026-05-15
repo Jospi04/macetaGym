@@ -394,3 +394,252 @@ tbody tr:hover td { background: rgba(255,255,255,0.02); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .grid-2 { grid-template-columns: 1fr; }
 }
+
+/* ─── SEARCH BAR ─── */
+.search-bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.search-bar input[type="text"],
+.search-bar input[type="date"] {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 8px 14px;
+  font-family: inherit; font-size: 13px; color: var(--text);
+  outline: none; width: 240px;
+  transition: border-color var(--transition);
+}
+.search-bar input[type="date"] { width: auto; }
+.search-bar input:focus { border-color: var(--border-h); }
+.search-bar button {
+  background: var(--accent); color: #fff; border: none;
+  padding: 8px 16px; border-radius: var(--radius);
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: background var(--transition);
+}
+.search-bar button:hover { background: var(--accent-hover); }
+
+/* ─── TABLA: ACCIONES ─── */
+.td-name  { color: var(--text) !important; font-weight: 600 !important; }
+.td-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.btn-edit {
+  font-size:12px; padding:5px 12px; border-radius:6px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--text-muted); cursor:pointer; transition: all 0.2s;
+  text-decoration: none; font-weight:500; white-space:nowrap;
+}
+.btn-edit:hover { border-color:var(--border-h); color:var(--text); }
+.btn-del {
+  font-size:12px; padding:5px 12px; border-radius:6px;
+  background: rgba(232,52,42,0.08); border: 1px solid rgba(232,52,42,0.2);
+  color: #e8342a; cursor:pointer; transition: all 0.2s;
+  text-decoration: none; font-weight:500; white-space:nowrap;
+}
+.btn-del:hover { background: rgba(232,52,42,0.15); }
+
+/* ─── FLASH MESSAGES ─── */
+.flash {
+  padding:12px 16px; border-radius:var(--radius); font-size:13px;
+  font-weight:500; margin-bottom:20px; border:1px solid;
+}
+.flash-success { background:rgba(52,211,153,0.08); border-color:rgba(52,211,153,0.2); color:#34d399; }
+.flash-error   { background:rgba(232,52,42,0.08);  border-color:rgba(232,52,42,0.2);  color:#e8342a; }
+
+/* ─── MINI STATS (pagos, asistencias, inscripciones) ─── */
+.mini-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:24px; }
+.mini-stat {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:16px 18px;
+}
+.mini-stat-label {
+  font-size:11px; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.8px; color:var(--text-dim); margin-bottom:8px;
+}
+.mini-stat-val { font-size:22px; font-weight:800; letter-spacing:-0.8px; color:var(--text); }
+.mini-stat-val.green  { color:#34d399; }
+.mini-stat-val.yellow { color:#f59e0b; }
+.mini-stat-val.accent { color:var(--accent); }
+.mini-stat-val.red    { color:var(--accent); }
+@media (max-width:768px) { .mini-stats { grid-template-columns:1fr 1fr; } }
+
+/* ─── FORMULARIOS ADMIN ─── */
+.form-admin { max-width: 700px; }
+.form-admin .form-group { margin-bottom: 18px; }
+.form-admin label {
+  display:block; font-size:12px; font-weight:600; text-transform:uppercase;
+  letter-spacing:0.6px; color:var(--text-dim); margin-bottom:7px;
+}
+.form-admin input,
+.form-admin select,
+.form-admin textarea {
+  width:100%; background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--radius); padding:10px 14px; font-family:inherit;
+  font-size:13px; color:var(--text); outline:none;
+  transition:border-color var(--transition), box-shadow var(--transition);
+}
+.form-admin input:focus,
+.form-admin select:focus,
+.form-admin textarea:focus {
+  border-color:var(--border-h); box-shadow:0 0 0 3px rgba(232,52,42,0.08);
+}
+.form-admin textarea { resize:vertical; min-height:80px; }
+.form-admin select {
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a5550' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
+}
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-row-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+.form-actions {
+  display:flex; gap:12px; margin-top:28px;
+  padding-top:24px; border-top:1px solid var(--border);
+}
+.hint { font-size:11px; color:var(--text-dim); margin-top:4px; }
+@media (max-width:640px) {
+  .form-row-2, .form-row-3 { grid-template-columns:1fr; }
+}
+
+/* ─── ENTRENADORES: LISTA ─── */
+.trainer-cell { display:flex; align-items:center; gap:12px; }
+.trainer-mini-avatar {
+  width:38px; height:38px; border-radius:50%; overflow:hidden;
+  background:var(--accent-dim); border:1px solid var(--border-h);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:700; color:var(--accent); flex-shrink:0;
+}
+.trainer-mini-avatar img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.trainer-mini-name { font-weight:600; color:var(--text); font-size:13px; }
+.trainer-mini-spec { font-size:11px; color:var(--text-muted); margin-top:1px; }
+
+/* ─── ENTRENADORES: FORM ─── */
+.foto-preview {
+  width:72px; height:72px; border-radius:50%; overflow:hidden;
+  border:2px solid var(--border-h); background:var(--accent-dim);
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; font-weight:700; color:var(--accent); margin-bottom:12px;
+}
+.foto-preview img { width:100%; height:100%; object-fit:cover; object-position:top; }
+
+/* ─── PLANES: LISTA ─── */
+.price-cell { font-size:16px; font-weight:700; color:var(--text); }
+.price-cell span { font-size:12px; color:var(--text-muted); font-weight:400; }
+.tag-grupales {
+  font-size:10px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
+  padding:2px 7px; border-radius:100px; background:rgba(79,110,247,0.1);
+  border:1px solid rgba(79,110,247,0.2); color:#7b9ef7; margin-left:6px;
+}
+
+/* ─── FORMULARIO: CHECKBOX ─── */
+.checkbox-group {
+  display:flex; align-items:center; gap:10px; padding:10px 14px;
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:var(--radius); cursor:pointer;
+}
+.checkbox-group input[type="checkbox"] { width:16px; height:16px; accent-color:var(--accent); cursor:pointer; }
+.checkbox-group span { font-size:13px; color:var(--text-muted); }
+
+/* ─── MEMBRESIAS: LISTA ─── */
+.days-left { font-size:12px; }
+.days-left.ok   { color:#34d399; }
+.days-left.warn { color:#f59e0b; }
+.days-left.over { color:#e8342a; }
+.client-cell p    { font-size:13px; font-weight:600; color:var(--text); }
+.client-cell span { font-size:11px; color:var(--text-muted); }
+.badge-warning { color:#f59e0b; background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.2); }
+
+/* ─── MEMBRESIAS: FORM ─── */
+.info-box {
+  background:var(--accent-dim); border:1px solid rgba(232,52,42,0.2);
+  border-radius:var(--radius); padding:12px 16px; font-size:13px;
+  color:var(--text-muted); margin-bottom:24px;
+}
+.info-box strong { color:var(--accent); }
+
+/* ─── PAGOS: LISTA ─── */
+.monto-cell { font-size:15px; font-weight:700; color:var(--text); }
+.monto-cell span { font-size:11px; color:var(--text-muted); font-weight:400; }
+.metodo-tag {
+  font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;
+  padding:2px 8px; border-radius:100px;
+}
+.metodo-efectivo      { background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.2); color:#34d399; }
+.metodo-tarjeta       { background:rgba(79,110,247,0.08); border:1px solid rgba(79,110,247,0.2); color:#7b9ef7; }
+.metodo-transferencia { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.2); color:#f59e0b; }
+.metodo-yape          { background:rgba(160,68,247,0.08); border:1px solid rgba(160,68,247,0.2); color:#c084fc; }
+
+/* ─── PAGOS: FORM ─── */
+.membresia-info {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:12px 14px; margin-top:8px;
+  font-size:12px; color:var(--text-muted); display:none;
+}
+.membresia-info.visible { display:block; }
+.membresia-info strong  { color:var(--text); }
+
+/* ─── ASISTENCIAS: LISTA ─── */
+.hora-cell { font-size:13px; font-weight:600; color:var(--text); }
+.en-gym-tag {
+  font-size:10px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase;
+  padding:2px 8px; border-radius:100px; background:rgba(52,211,153,0.10);
+  border:1px solid rgba(52,211,153,0.2); color:#34d399;
+}
+
+/* ─── ASISTENCIAS: FORM ─── */
+.now-btn {
+  font-size:11px; font-weight:600; color:var(--accent); background:var(--accent-dim);
+  border:none; border-radius:6px; padding:3px 8px; cursor:pointer; margin-top:4px;
+  display:inline-block; transition:opacity 0.2s;
+}
+.now-btn:hover { opacity:0.75; }
+
+/* ─── INSCRIPCIONES ─── */
+.contact-cell p    { font-size:13px; font-weight:600; color:var(--text); }
+.contact-cell span { font-size:11px; color:var(--text-muted); }
+.contact-links { display:flex; gap:6px; margin-top:4px; flex-wrap:wrap; }
+.contact-link {
+  font-size:11px; font-weight:500; padding:2px 8px; border-radius:6px;
+  text-decoration:none; transition:opacity 0.2s;
+}
+.contact-link:hover { opacity:0.75; }
+.link-email { background:rgba(79,110,247,0.10); border:1px solid rgba(79,110,247,0.2); color:#7b9ef7; }
+.link-phone { background:rgba(52,211,153,0.10); border:1px solid rgba(52,211,153,0.2); color:#34d399; }
+.status-select {
+  background:var(--bg); border:1px solid var(--border); border-radius:6px;
+  padding:4px 8px; font-family:inherit; font-size:12px; color:var(--text);
+  outline:none; cursor:pointer; appearance:none;
+}
+.status-select:focus { border-color:var(--border-h); }
+.btn-convertir {
+  font-size:11px; padding:5px 10px; border-radius:6px; font-weight:700;
+  background:rgba(232,52,42,0.12); border:1px solid rgba(232,52,42,0.3);
+  color:var(--accent); cursor:pointer; text-decoration:none; white-space:nowrap;
+  transition:all 0.2s;
+}
+.btn-convertir:hover { background:rgba(232,52,42,0.22); }
+.obs-cell {
+  font-size:12px; color:var(--text-muted); max-width:160px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* ─── MODAL DE CONFIRMACIÓN CUSTOM ─── */
+.confirm-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);
+  z-index:300; display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition:opacity 0.2s, visibility 0.2s;
+}
+.confirm-overlay.active { opacity:1; visibility:visible; }
+.confirm-box {
+  background:#1a1512; border:1px solid var(--border-h); border-radius:14px;
+  padding:28px 32px; max-width:380px; width:100%;
+  transform:translateY(12px); transition:transform 0.2s;
+}
+.confirm-overlay.active .confirm-box { transform:translateY(0); }
+.confirm-title { font-size:15px; font-weight:700; color:var(--text); margin-bottom:8px; }
+.confirm-msg   { font-size:13px; color:var(--text-muted); margin-bottom:24px; line-height:1.6; }
+.confirm-actions { display:flex; gap:10px; justify-content:flex-end; }
+.confirm-cancel {
+  padding:8px 16px; border-radius:8px; font-size:13px; font-weight:500;
+  background:transparent; border:1px solid var(--border); color:var(--text-muted);
+  cursor:pointer; font-family:inherit;
+}
+.confirm-ok {
+  padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600;
+  background:var(--accent); border:none; color:#fff; cursor:pointer; font-family:inherit;
+}
+.confirm-ok:hover { background:var(--accent-hover); }

@@ -5,42 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Membresias — MacetasGym Admin</title>
   <link rel="stylesheet" href="assets/css/admin.css">
-  <style>
-    .search-bar { display:flex; gap:10px; align-items:center; }
-    .search-bar input {
-      background:var(--bg); border:1px solid var(--border); border-radius:var(--radius);
-      padding:8px 14px; font-family:inherit; font-size:13px; color:var(--text);
-      outline:none; width:240px; transition:border-color var(--transition);
-    }
-    .search-bar input:focus { border-color:var(--border-h); }
-    .search-bar button {
-      background:var(--accent); color:#fff; border:none; padding:8px 16px;
-      border-radius:var(--radius); font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    }
-    .td-actions { display:flex; gap:8px; }
-    .btn-edit {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(255,255,255,0.05);
-      border:1px solid var(--border); color:var(--text-muted); cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-edit:hover { border-color:var(--border-h); color:var(--text); }
-    .btn-del {
-      font-size:12px; padding:5px 12px; border-radius:6px; background:rgba(232,52,42,0.08);
-      border:1px solid rgba(232,52,42,0.2); color:#e8342a; cursor:pointer;
-      transition:all 0.2s; text-decoration:none; font-weight:500;
-    }
-    .btn-del:hover { background:rgba(232,52,42,0.15); }
-    .flash { padding:12px 16px; border-radius:var(--radius); font-size:13px; font-weight:500; margin-bottom:20px; border:1px solid; }
-    .flash-success { background:rgba(52,211,153,0.08); border-color:rgba(52,211,153,0.2); color:#34d399; }
-    .flash-error   { background:rgba(232,52,42,0.08);  border-color:rgba(232,52,42,0.2);  color:#e8342a; }
-    .badge-warning { color:#f59e0b; background:rgba(245,158,11,0.08); border-color:rgba(245,158,11,0.2); }
-    .days-left { font-size:12px; }
-    .days-left.ok    { color:#34d399; }
-    .days-left.warn  { color:#f59e0b; }
-    .days-left.over  { color:#e8342a; }
-    .client-cell p   { font-size:13px; font-weight:600; color:var(--text); }
-    .client-cell span { font-size:11px; color:var(--text-muted); }
-  </style>
 </head>
 <body>
 

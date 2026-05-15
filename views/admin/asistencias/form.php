@@ -6,39 +6,6 @@
   <title><?= $asistencia ? 'Editar' : 'Registrar' ?> Asistencia — MacetasGym Admin</title>
   <link rel="icon" href="assets/img/icon.jpg">
   <link rel="stylesheet" href="assets/css/admin.css">
-  <style>
-    .form-admin { max-width: 600px; }
-    .form-admin .form-group { margin-bottom: 18px; }
-    .form-admin label {
-      display:block; font-size:12px; font-weight:600; text-transform:uppercase;
-      letter-spacing:0.6px; color:var(--text-dim); margin-bottom:7px;
-    }
-    .form-admin input,
-    .form-admin select {
-      width:100%; background:var(--bg); border:1px solid var(--border);
-      border-radius:var(--radius); padding:10px 14px; font-family:inherit;
-      font-size:13px; color:var(--text); outline:none;
-      transition:border-color var(--transition), box-shadow var(--transition);
-    }
-    .form-admin input:focus,
-    .form-admin select:focus {
-      border-color:var(--border-h); box-shadow:0 0 0 3px rgba(232,52,42,0.08);
-    }
-    .form-admin select {
-      appearance:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235a5550' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-      background-repeat:no-repeat; background-position:right 12px center; padding-right:36px;
-    }
-    .form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-    .form-actions { display:flex; gap:12px; margin-top:28px; padding-top:24px; border-top:1px solid var(--border); }
-    .hint { font-size:11px; color:var(--text-dim); margin-top:4px; }
-    .now-btn {
-      font-size:11px; font-weight:600; color:var(--accent); background:var(--accent-dim);
-      border:none; border-radius:6px; padding:3px 8px; cursor:pointer; margin-top:4px;
-      display:inline-block; transition:opacity 0.2s;
-    }
-    .now-btn:hover { opacity:0.75; }
-  </style>
 </head>
 <body>
 

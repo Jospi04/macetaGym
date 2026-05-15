@@ -64,12 +64,18 @@ function getMembresiasSelectorPagos(PDO $pdo): array
 
 function createPago(PDO $pdo, array $d): bool
 {
+    // cliente_id viene de la membresía
+    $mem = $pdo->prepare("SELECT cliente_id FROM membresias WHERE id = :id");
+    $mem->execute([':id' => (int)$d['membresia_id']]);
+    $clienteId = (int)($mem->fetchColumn() ?: 0);
+
     $stmt = $pdo->prepare("
-        INSERT INTO pagos (membresia_id, monto, fecha_pago, metodo_pago, estado)
-        VALUES (:membresia_id, :monto, :fecha_pago, :metodo_pago, :estado)
+        INSERT INTO pagos (membresia_id, cliente_id, monto, fecha_pago, metodo_pago, estado)
+        VALUES (:membresia_id, :cliente_id, :monto, :fecha_pago, :metodo_pago, :estado)
     ");
     return $stmt->execute([
         ':membresia_id' => (int)$d['membresia_id'],
+        ':cliente_id'   => $clienteId,
         ':monto'        => (float)$d['monto'],
         ':fecha_pago'   => $d['fecha_pago'] ?: date('Y-m-d'),
         ':metodo_pago'  => $d['metodo_pago'] ?? 'efectivo',
@@ -79,14 +85,19 @@ function createPago(PDO $pdo, array $d): bool
 
 function updatePago(PDO $pdo, int $id, array $d): bool
 {
+    $mem = $pdo->prepare("SELECT cliente_id FROM membresias WHERE id = :id");
+    $mem->execute([':id' => (int)$d['membresia_id']]);
+    $clienteId = (int)($mem->fetchColumn() ?: 0);
+
     $stmt = $pdo->prepare("
         UPDATE pagos
-        SET membresia_id=:membresia_id, monto=:monto,
+        SET membresia_id=:membresia_id, cliente_id=:cliente_id, monto=:monto,
             fecha_pago=:fecha_pago, metodo_pago=:metodo_pago, estado=:estado
         WHERE id=:id
     ");
     return $stmt->execute([
         ':membresia_id' => (int)$d['membresia_id'],
+        ':cliente_id'   => $clienteId,
         ':monto'        => (float)$d['monto'],
         ':fecha_pago'   => $d['fecha_pago'] ?: date('Y-m-d'),
         ':metodo_pago'  => $d['metodo_pago'] ?? 'efectivo',
