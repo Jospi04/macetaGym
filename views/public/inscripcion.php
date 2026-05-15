@@ -39,6 +39,12 @@
         <p class="form-subtitle">Completa el formulario y nos pondremos en contacto contigo para confirmar tu membresía.
         </p>
 
+        <?php if (isset($_GET['msg']) && $_GET['msg'] === 'ok'): ?>
+          <div class="alert alert-success" style="margin-bottom:24px;">
+            Tu solicitud fue enviada correctamente. Nos pondremos en contacto contigo pronto para confirmar tu membresía.
+          </div>
+        <?php endif; ?>
+
         <?php if (!empty($error)): ?>
           <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>

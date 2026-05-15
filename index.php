@@ -29,7 +29,7 @@ switch ($page) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 guardarInscripcion($pdo, $_POST);
-                header('Location: index.php?page=home&msg=inscripcion_ok');
+                header('Location: index.php?page=inscribir&msg=ok');
                 exit;
             } catch (Exception $e) {
                 $error = 'Ocurrió un error al registrar la solicitud. Intenta nuevamente.';
@@ -114,6 +114,36 @@ switch ($page) {
         require_once BASE_PATH . '/controller/AsistenciaController.php';
         $action = $_GET['action'] ?? 'index';
         handleAsistenciaAction($pdo, $action);
+        break;
+
+
+    case 'inscripciones':
+        require_once BASE_PATH . '/controller/AuthController.php';
+        requireLogin();
+        $action = $_GET['action'] ?? 'index';
+
+        if ($action === 'estado' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id     = (int)($_POST['id'] ?? 0);
+            $estado = $_POST['estado'] ?? 'pendiente';
+            $allowed = ['pendiente', 'aprobado', 'rechazado'];
+            if ($id && in_array($estado, $allowed)) {
+                $pdo->prepare("UPDATE inscripciones_publicas SET estado=:e WHERE id=:id")
+                    ->execute([':e' => $estado, ':id' => $id]);
+                $_SESSION['flash'] = ['type' => 'success', 'msg' => 'Estado actualizado correctamente.'];
+            }
+            header('Location: index.php?page=inscripciones'); exit;
+        }
+
+        if ($action === 'delete') {
+            $id = (int)($_GET['id'] ?? 0);
+            if ($id) {
+                $pdo->prepare("DELETE FROM inscripciones_publicas WHERE id = :id")->execute([':id' => $id]);
+                $_SESSION['flash'] = ['type' => 'success', 'msg' => 'Solicitud eliminada.'];
+            }
+            header('Location: index.php?page=inscripciones'); exit;
+        }
+
+        require_once BASE_PATH . '/views/admin/inscripciones/index.php';
         break;
 
     default:
