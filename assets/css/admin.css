@@ -68,7 +68,6 @@ img { display: block; max-width: 100%; }
   padding: 20px 20px 8px;
 }
 .sidebar-nav {
-  flex: 1;
   padding: 4px 10px;
   display: flex;
   flex-direction: column;
@@ -103,6 +102,7 @@ img { display: block; max-width: 100%; }
 .sidebar-link.active svg { opacity: 1; }
 
 .sidebar-footer {
+  margin-top: auto;
   padding: 16px 10px;
   border-top: 1px solid var(--border);
 }
